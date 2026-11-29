@@ -37,6 +37,13 @@
                     Beranda
                 </a>
 
+                @if(auth()->check())
+                <a href="{{ route('saved.index') }}"
+                class="text-gray-600 hover:text-purple-600 transition">
+                    Tersimpan
+                </a>
+                @endif
+
                 <!-- Dropdown Kategori -->
                 <details class="relative h-[38px] flex items-center group">
 
@@ -71,7 +78,6 @@
                         <a href="#kategori" class="block px-3 py-2.5 rounded-lg text-[13px] text-[#1E1B4B] no-underline hover:bg-[#F5F3FF] hover:text-[#6D28D9]">
                             Akademik
                         </a>
-
                     </div>
                 </details>
             </div>
@@ -89,22 +95,39 @@
             </div>
 
             <!-- Tombol Login dan Register -->
-            <div class="flex items-center gap-[9px] whitespace-nowrap">
+            <!-- Tombol Login dan Register -->
+<div class="flex items-center gap-[9px] whitespace-nowrap">
 
-                <a
-                    href="{{ route('login') }}"
-                    class="no-underline text-[13px] px-5 py-[10px] rounded-full border border-[#1E1B4B] text-[#1E1B4B] hover:bg-[#F5F3FF] transition"
-                >
-                    Masuk
-                </a>
+    @if(auth()->check())
 
-                <a
-                    href="{{ route('register') }}"
-                    class="no-underline text-[13px] px-5 py-[10px] rounded-full bg-[#6D28D9] text-white hover:bg-[#4C1D95] transition"
-                >
-                    Daftar
-                </a>
+        <!-- Jika sudah login -->
+        <span class="text-[13px] text-[#1E1B4B] font-medium">
+            Halo, {{ auth()->user()->name }}
+        </span>
 
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit"
+                class="no-underline text-[13px] px-5 py-[10px] rounded-full border border-[#1E1B4B] text-[#1E1B4B] hover:bg-[#F5F3FF] transition">
+                Keluar
+            </button>
+        </form>
+
+        @else
+
+        <!-- Jika belum login -->
+        <a
+            href="{{ route('login') }}"
+            class="no-underline text-[13px] px-5 py-[10px] rounded-full border border-[#1E1B4B] text-[#1E1B4B] hover:bg-[#F5F3FF] transition">
+            Masuk
+        </a>
+
+        <a
+            href="{{ route('register') }}"
+            class="no-underline text-[13px] px-5 py-[10px] rounded-full bg-[#6D28D9] text-white hover:bg-[#4C1D95] transition">
+            Daftar
+        </a>
+            @endif
             </div>
         </div>
     </nav>
@@ -134,7 +157,7 @@
             </p>
 
             <a
-                href="#kompetisi"
+                href="{{ route('competitions.index') }}"
                 class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-full bg-[#6D28D9] text-white no-underline text-sm font-bold hover:bg-[#4C1D95] hover:-translate-y-0.5 transition duration-200"
             >
                 Jelajahi Kompetisi
@@ -166,7 +189,7 @@
             Kategori
         </h2>
 
-        <a href="#kategori"
+        <a href="{{ route('competitions.index') }}"
            class="text-[13px] font-medium text-[#6D28D9] no-underline hover:text-[#4C1D95]">
             Lihat semua kategori
             <span class="ml-1">→</span>
@@ -418,7 +441,7 @@
                         ● Pendaftaran Dibuka
                     </span>
 
-                    <a href="#kompetisi" class="w-9 h-9 rounded-full border border-[#E9DFFF] flex items-center justify-center text-[#6D28D9] no-underline hover:bg-[#F5F3FF]">
+                    <a href="{{ route('competitions.index') }}" class="w-9 h-9 rounded-full border border-[#E9DFFF] flex items-center justify-center text-[#6D28D9] no-underline hover:bg-[#F5F3FF]">
                         →
                     </a>
                 </div>
