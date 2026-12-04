@@ -25,6 +25,7 @@
                 </span>
             </a>
 
+            <!-- MENU NAVIGASI -->
             <div class="hidden md:flex items-center gap-7 text-sm">
 
                 <a href="{{ route('home') }}"
@@ -42,35 +43,48 @@
                     Kategori
                 </a>
 
-                <a href="{{ route('login') }}"
-                   class="text-gray-500 hover:text-purple-700 transition">
-                    Tersimpan
-                </a>
+                @auth
+                    <a href="{{ route('saved.index') }}"
+                       class="text-gray-500 hover:text-purple-700 transition">
+                        Tersimpan
+                    </a>
+                @else
+                    <a href="{{ route('login') }}"
+                       class="text-gray-500 hover:text-purple-700 transition">
+                        Tersimpan
+                    </a>
+                @endauth
 
             </div>
 
+            <!-- AKSI DI SISI KANAN NAVBAR -->
             <div class="flex items-center gap-3">
 
-                <a href="{{ route('login') }}"
-                   class="w-9 h-9 rounded-full border border-gray-200
-                          flex items-center justify-center
-                          text-sm hover:bg-purple-50 transition">
-                    ⌕
-                </a>
+                @auth
+                    <!-- Jika pengguna sudah login -->
+                    <!-- Avatar menuju halaman profil -->
+                    <a href="{{ route('profile.edit') }}"
+                       class="w-10 h-10 rounded-full bg-purple-600 text-white
+                              flex items-center justify-center
+                              text-xs font-bold hover:bg-purple-700 transition"
+                       title="Lihat Profil"
+                       aria-label="Buka profil {{ auth()->user()->name }}">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </a>
+                @else
+                    <!-- Jika pengguna belum login -->
+                    <a href="{{ route('login') }}"
+                       class="px-5 py-2 rounded-full border border-[#211B4B]
+                              text-[#211B4B] text-sm hover:bg-purple-50 transition">
+                        Masuk
+                    </a>
 
-                <a href="{{ route('login') }}"
-                   class="w-9 h-9 rounded-full border border-gray-200
-                          flex items-center justify-center
-                          text-sm hover:bg-purple-50 transition">
-                    ♧
-                </a>
-
-                <a href="{{ route('login') }}"
-                   class="w-9 h-9 rounded-full bg-purple-600 text-white
-                          flex items-center justify-center
-                          text-xs font-bold hover:bg-purple-700 transition">
-                    AR
-                </a>
+                    <a href="{{ route('register') }}"
+                       class="px-5 py-2 rounded-full bg-purple-600 text-white
+                              text-sm hover:bg-purple-700 transition">
+                        Daftar
+                    </a>
+                @endauth
 
             </div>
 
@@ -195,9 +209,7 @@
                 dari {{ $competitions->total() }} lomba
 
             </div>
-
         </div>
-
 
         <!-- COMPETITION GRID -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -205,9 +217,15 @@
             @forelse($competitions as $competition)
 
                 <!-- CARD -->
-                <div class="bg-white border border-purple-100
-                            rounded-2xl overflow-hidden
-                            hover:shadow-md transition duration-300">
+                <div
+                    onclick="window.location='{{ route('competitions.show', $competition->id) }}'"
+                    role="link"
+                    tabindex="0"
+                    onkeydown="if(event.key === 'Enter') window.location='{{ route('competitions.show', $competition->id) }}'"
+                    class="group bg-white border border-purple-100
+                    rounded-2xl overflow-hidden cursor-pointer
+                    hover:shadow-xl hover:-translate-y-1
+                    transition-all duration-300">
 
 
                     <!-- POSTER -->
@@ -481,12 +499,10 @@
 
 
                         <!-- TITLE -->
-                        <h3 class="font-semibold text-sm leading-relaxed mb-3 min-h-[40px]">
-
-                            {{ $competition->title }}
-
+                        <h3 class="font-semibold text-sm leading-relaxed mb-3 min-h-[40px]
+                        text-[#1E1B4B] group-hover:text-purple-700 transition">
+                        {{ $competition->title }}
                         </h3>
-
 
                         <!-- DEADLINE -->
                         <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
@@ -533,17 +549,14 @@
 
                             @endif
 
-
                             <!-- BUTTON -->
-                            <a href="{{ route('competitions.show', $competition->id) }}"
-                               class="w-9 h-9 rounded-full border border-purple-100
-                                      flex items-center justify-center
-                                      text-purple-600 hover:bg-purple-50
-                                      transition shrink-0">
+                            <span class="w-9 h-9 rounded-full border border-purple-100
+                            flex items-center justify-center
+                            text-purple-600 group-hover:bg-purple-50
+                            transition shrink-0">
+                            <span class="text-lg">→</span>
 
-                                <span class="text-lg">→</span>
-
-                            </a>
+                        </span>
 
                         </div>
 
