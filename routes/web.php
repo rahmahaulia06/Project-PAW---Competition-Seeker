@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\SavedCompetitionController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', function () {
     return view('home.index');
@@ -35,6 +37,43 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/saved-competitions/{savedCompetition}', [SavedCompetitionController::class, 'destroy'])
         ->name('saved.destroy');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/competitions/create', [CompetitionController::class, 'create'])
+        ->name('competitions.create');
+
+    Route::post('/competitions', [CompetitionController::class, 'store'])
+        ->name('competitions.store');
+
+    Route::get('/competitions/{competition}/edit', [CompetitionController::class, 'edit'])
+        ->name('competitions.edit');
+
+    Route::put('/competitions/{competition}', [CompetitionController::class, 'update'])
+        ->name('competitions.update');
+
+    Route::delete('/competitions/{competition}', [CompetitionController::class, 'destroy'])
+        ->name('competitions.destroy');
+
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('categories.index');
+
+    Route::post('/categories', [CategoryController::class, 'store'])
+        ->name('categories.store');
+
+    Route::get('/categories/{category}/edit', [CategoryController::class, 'edit'])
+        ->name('categories.edit');
+
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])
+        ->name('categories.update');
+
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+        ->name('categories.destroy');
+
 
 });
 

@@ -27,4 +27,5 @@ class Competition extends Model
     public function savedCompetitions(): HasMany {
         return $this->hasMany(SavedCompetition::class);
     }
+
 }
