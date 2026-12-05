@@ -148,7 +148,6 @@
             </div>
         </nav>
 
-
     <!-- HERO SECTION -->
     <section class="max-w-[1240px] min-h-[480px] mx-auto my-[35px] px-16 py-[55px] rounded-3xl bg-gradient-to-r from-[#F5F3FF] to-[#EDE5FF] flex items-center justify-between gap-9">
 
